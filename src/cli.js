@@ -1,0 +1,64 @@
+import { readFileSync } from 'node:fs';
+import { parseArgs } from 'node:util';
+import { stagedFiles } from './git.js';
+import { findMatches } from './match.js';
+
+const HELP = `Usage: gitignore-audit [options]
+
+Checks staged files against a list of names that usually hold secrets.
+
+Options:
+  --warn-only    print warnings but exit 0
+  --json         print the result as JSON
+  -h, --help     show this text
+  -v, --version  show the version
+
+Exit codes: 0 no match, 1 match found, 2 could not run
+`;
+
+const options = {
+  'warn-only': { type: 'boolean' },
+  json: { type: 'boolean' },
+  help: { type: 'boolean', short: 'h' },
+  version: { type: 'boolean', short: 'v' },
+};
+
+// File names may legally contain newlines and terminal escape codes.
+export function printable(path) {
+  return path.replace(
+    /[\u0000-\u001f\u007f-\u009f]/g,
+    (char) => `\\x${char.charCodeAt(0).toString(16).padStart(2, '0')}`,
+  );
+}
+
+/** Runs the check and returns the exit code. */
+export function run(args, { cwd, stdout = process.stdout, stderr = process.stderr } = {}) {
+  try {
+    const { values } = parseArgs({ args, options });
+
+    if (values.help) {
+      stdout.write(HELP);
+      return 0;
+    }
+    if (values.version) {
+      const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+      stdout.write(`${pkg.version}\n`);
+      return 0;
+    }
+
+    const files = stagedFiles(cwd);
+    const matches = findMatches(files);
+
+    if (values.json) {
+      stdout.write(`${JSON.stringify({ checked: files.length, matches }, null, 2)}\n`);
+    } else {
+      for (const { path, rule, reason } of matches) {
+        stdout.write(`warning: ${printable(path)} matches ${rule} (${reason})\n`);
+      }
+    }
+    return matches.length > 0 && !values['warn-only'] ? 1 : 0;
+  } catch (error) {
+    stderr.write(`gitignore-audit: ${error.message}\n`);
+    return 2;
+  }
+}

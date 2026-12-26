@@ -1,0 +1,11 @@
+// Each pattern is tested against the file name, not the full path.
+// "*" matches any run of characters. Matching ignores case.
+export const patterns = [
+  { pattern: '.env', reason: 'environment file' },
+  { pattern: '*.pem', reason: 'PEM key or certificate' },
+  { pattern: '*.key', reason: 'private key' },
+  { pattern: 'id_rsa', reason: 'SSH private key' },
+  { pattern: 'credentials.json', reason: 'API credentials' },
+  { pattern: '*.p12', reason: 'PKCS#12 key store' },
+  { pattern: 'service-account*.json', reason: 'cloud service account key' },
+];
