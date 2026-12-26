@@ -1,0 +1,38 @@
+{
+  "name": "gitignore-audit",
+  "version": "0.1.0",
+  "description": "Warns when files that usually hold secrets are staged in git",
+  "type": "module",
+  "bin": {
+    "gitignore-audit": "bin/gitignore-audit.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "git",
+    "secrets",
+    "gitignore",
+    "pre-commit",
+    "cli"
+  ],
+  "author": "chrlesbe",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chrlesbe/gitignore-audit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chrlesbe/gitignore-audit/issues"
+  },
+  "homepage": "https://github.com/chrlesbe/gitignore-audit#readme"
+}
