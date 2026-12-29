@@ -91,6 +91,25 @@ test('--json prints an empty list when clean, and works with --warn-only', (t) =
   assert.equal(JSON.parse(stdout).matches.length, 1);
 });
 
+test('--ignore skips exact paths, once or several times', (t) => {
+  const { dir, stage } = repo(t);
+  stage('certs/ca.pem');
+  stage('test/fixtures/fake.key');
+  stage('certs/server.key');
+  const one = cli(dir, '--ignore', 'certs/ca.pem');
+  assert.equal(one.status, 1);
+  assert.doesNotMatch(one.stdout, /ca\.pem/);
+  assert.match(one.stdout, /fake\.key/);
+  const several = cli(dir, '--ignore', 'certs/ca.pem', '--ignore', 'test/fixtures/fake.key', '--ignore', './certs/server.key');
+  assert.equal(several.status, 0);
+  assert.equal(several.stdout, '');
+  const json = cli(dir, '--json', '--ignore', 'certs/ca.pem', '--ignore', 'test/fixtures/fake.key', '--ignore', 'certs/server.key');
+  assert.equal(json.status, 0);
+  assert.deepEqual(JSON.parse(json.stdout), { checked: 0, matches: [] });
+  // A different folder with the same file name is not ignored.
+  assert.equal(cli(dir, '--ignore', 'other/ca.pem').status, 1);
+});
+
 test('ignores files that are not staged', (t) => {
   const { dir, write } = repo(t);
   write('.env');
@@ -149,6 +168,6 @@ test('exits 2 on an unknown flag', (t) => {
 
 test('--help and --version work outside a repository', (t) => {
   const dir = tempDir(t);
-  assert.match(cli(dir, '--help').stdout, /--warn-only/);
+  assert.match(cli(dir, '--help').stdout, /--ignore PATH/);
   assert.match(cli(dir, '--version').stdout, /^\d+\.\d+\.\d+\n$/);
 });
