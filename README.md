@@ -1,8 +1,32 @@
+<div align="center">
+
 # gitignore-audit
 
-Prints a warning when a file that usually holds secrets is staged in git. Run it by hand or from a pre-commit hook.
+**Catch secret files before they reach your git history.**
 
-It has no dependencies and makes no network requests.
+[![npm](https://img.shields.io/npm/v/gitignore-audit)](https://www.npmjs.com/package/gitignore-audit)
+![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=nodedotjs&logoColor=white)
+![No dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+[Install](#install) · [Usage](#usage) · [Pre-commit hook](#pre-commit-hook) · [What it matches](#what-it-matches) · [Limits](#limits)
+
+</div>
+
+---
+
+A `.env` or a private key is easy to stage by accident and painful to remove once committed. `gitignore-audit` checks the names of your staged files and warns you while it is still easy to fix.
+
+```console
+$ npx gitignore-audit
+warning: .env matches .env (environment file)
+warning: certs/server.key matches *.key (private key)
+```
+
+- One command, nothing to configure
+- No dependencies and no network requests of its own
+- Exit code 1 on a match, so a pre-commit hook can stop the commit
+- `--json` output for scripts
 
 ## Install
 
@@ -20,11 +44,11 @@ npx gitignore-audit
 
 ## Usage
 
-```console
-$ git add .
-$ npx gitignore-audit
-warning: .env matches .env (environment file)
-warning: certs/server.key matches *.key (private key)
+Stage your changes, then run the check:
+
+```sh
+git add .
+npx gitignore-audit
 ```
 
 It prints nothing when there are no matches.
@@ -105,6 +129,10 @@ Patterns are compared with the file name in any folder, ignoring case.
 - Some matches will be harmless, such as a public certificate in a `.pem` file. There is no way to allow a single file yet.
 - Despite the name, it does not read or check your `.gitignore`.
 
+## Contributing
+
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to run the tests or add a pattern.
+
 ## License
 
-MIT
+[MIT](LICENSE)
