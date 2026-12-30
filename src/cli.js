@@ -11,6 +11,7 @@ Checks staged files against a list of names that usually hold secrets.
 Options:
   --list-rules   show patterns and reasons without inspecting git
   --warn-only    print warnings but exit 0
+  --ignore PATH  skip this exact path, relative to the repository root (repeatable)
   --json         print the result as JSON
   -h, --help     show this text
   -v, --version  show the version
@@ -21,6 +22,7 @@ Exit codes: 0 no match, 1 match found, 2 could not run
 const options = {
   'list-rules': { type: 'boolean' },
   'warn-only': { type: 'boolean' },
+  ignore: { type: 'string', multiple: true },
   json: { type: 'boolean' },
   help: { type: 'boolean', short: 'h' },
   version: { type: 'boolean', short: 'v' },
@@ -57,7 +59,8 @@ export function run(args, { cwd, stdout = process.stdout, stderr = process.stder
       return 0;
     }
 
-    const files = stagedFiles(cwd);
+    const ignored = new Set((values.ignore ?? []).map((path) => path.replace(/^\.\//, '')));
+    const files = stagedFiles(cwd).filter((path) => !ignored.has(path));
     const matches = findMatches(files);
 
     if (values.json) {

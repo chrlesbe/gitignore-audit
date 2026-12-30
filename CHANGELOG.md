@@ -8,6 +8,7 @@ Versions follow [semantic versioning](https://semver.org/).
 - List the active patterns and reasons with --list-rules, including JSON output.
 - Warn about .netrc, .pgpass and .pypirc credential files.
 - Warn for staged `.env.local`, `.env.development`, `.env.production` and `.env.staging` files without warning on environment templates.
+- Skip exact paths with --ignore.
 
 ## 0.1.0 - 2026-12-26
 

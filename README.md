@@ -60,6 +60,14 @@ git rm --cached .env
 echo ".env" >> .gitignore
 ```
 
+If a match is a file that is safe to commit, such as a public certificate, allow that one path and keep the check for everything else:
+
+```sh
+npx gitignore-audit --ignore certs/ca.pem --ignore test/fixtures/fake.key
+```
+
+Ignored paths are left out of the text and JSON output and do not affect the exit code. Paths are exact and relative to the root of the repository; there are no patterns.
+
 `git rm --cached` leaves the file on disk. If git already tracked the file, its old versions stay in the history, so change the secret as well.
 
 ### Flags
@@ -68,6 +76,7 @@ echo ".env" >> .gitignore
 | --- | --- |
 | `--list-rules` | Show patterns and reasons outside or inside a repository. Add `--json` for a JSON array. |
 | `--warn-only` | Print warnings but exit 0 |
+| `--ignore PATH` | Skip this exact path, relative to the repository root. Repeat it for several paths |
 | `--json` | Print the result as JSON |
 | `-h`, `--help` | Show the help text |
 | `-v`, `--version` | Show the version |
@@ -95,7 +104,7 @@ echo ".env" >> .gitignore
 }
 ```
 
-`checked` is the number of staged files, not counting deletions. Paths are relative to the root of the repository. When the check cannot run, the error goes to stderr and no JSON is printed.
+`checked` is the number of staged files checked, not counting deletions or `--ignore` paths. Paths are relative to the root of the repository. When the check cannot run, the error goes to stderr and no JSON is printed.
 
 ### Pre-commit hook
 
@@ -133,7 +142,7 @@ Patterns are compared with the file name in any folder, ignoring case. Environme
 - It looks at file names only. A password inside `config.js` will not be noticed. Use a content scanner such as gitleaks for that.
 - It checks staged files only, not past commits or files already tracked and unchanged.
 - The list is short and fixed. Other environment file suffixes are not on it yet, and you cannot add your own patterns.
-- Some matches will be harmless, such as a public certificate in a `.pem` file. There is no way to allow a single file yet.
+- Some matches will be harmless, such as a public certificate in a `.pem` file. Use `--ignore` to allow that exact path.
 - Despite the name, it does not read or check your `.gitignore`.
 
 ## Contributing
