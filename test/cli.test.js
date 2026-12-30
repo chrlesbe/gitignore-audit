@@ -63,6 +63,24 @@ test('exits 1 with one line per match', (t) => {
   );
 });
 
+test('warns about staged environment variants but not templates', (t) => {
+  const { dir, stage } = repo(t);
+  stage('app/.env.local');
+  stage('.env.production');
+  stage('.env.example');
+  stage('app/.env.sample');
+  stage('.env.template');
+  const { status, stdout } = cli(dir, '--json');
+  assert.equal(status, 1);
+  assert.deepEqual(JSON.parse(stdout), {
+    checked: 5,
+    matches: [
+      { path: '.env.production', rule: '.env.production', reason: 'environment file' },
+      { path: 'app/.env.local', rule: '.env.local', reason: 'environment file' },
+    ],
+  });
+});
+
 test('--warn-only still prints but exits 0', (t) => {
   const { dir, stage } = repo(t);
   stage('.env');

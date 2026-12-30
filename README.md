@@ -112,7 +112,7 @@ On macOS and Linux, make it executable with `chmod +x .git/hooks/pre-commit`. A 
 
 | Pattern | Usually is |
 | --- | --- |
-| `.env` | environment file |
+| `.env`, `.env.local`, `.env.development`, `.env.production`, `.env.staging` | environment file |
 | `*.pem` | PEM key or certificate |
 | `*.key` | private key |
 | `id_rsa` | SSH private key |
@@ -126,13 +126,13 @@ On macOS and Linux, make it executable with `chmod +x .git/hooks/pre-commit`. A 
 | `.pgpass` | PostgreSQL passwords |
 | `.pypirc` | Python package upload credentials |
 
-Patterns are compared with the file name in any folder, ignoring case.
+Patterns are compared with the file name in any folder, ignoring case. Environment file rules match these exact names, so templates such as `.env.example`, `.env.sample` and `.env.template` are left alone.
 
 ## Limits
 
 - It looks at file names only. A password inside `config.js` will not be noticed. Use a content scanner such as gitleaks for that.
 - It checks staged files only, not past commits or files already tracked and unchanged.
-- The list is short and fixed. `.env.local` is not on it yet, and you cannot add your own patterns.
+- The list is short and fixed. Other environment file suffixes are not on it yet, and you cannot add your own patterns.
 - Some matches will be harmless, such as a public certificate in a `.pem` file. There is no way to allow a single file yet.
 - Despite the name, it does not read or check your `.gitignore`.
 

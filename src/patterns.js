@@ -2,6 +2,10 @@
 // "*" matches any run of characters. Matching ignores case.
 export const patterns = [
   { pattern: '.env', reason: 'environment file' },
+  { pattern: '.env.local', reason: 'environment file' },
+  { pattern: '.env.development', reason: 'environment file' },
+  { pattern: '.env.production', reason: 'environment file' },
+  { pattern: '.env.staging', reason: 'environment file' },
   { pattern: '*.pem', reason: 'PEM key or certificate' },
   { pattern: '*.key', reason: 'private key' },
   { pattern: 'id_rsa', reason: 'SSH private key' },
