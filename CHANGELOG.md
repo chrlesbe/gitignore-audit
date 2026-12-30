@@ -5,6 +5,7 @@ Versions follow [semantic versioning](https://semver.org/).
 ## Unreleased
 
 - Recognize the default Ed25519, ECDSA and DSA private key names.
+- List the active patterns and reasons with --list-rules, including JSON output.
 
 ## 0.1.0 - 2026-12-26
 

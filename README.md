@@ -66,6 +66,7 @@ echo ".env" >> .gitignore
 
 | Flag | Effect |
 | --- | --- |
+| `--list-rules` | Show patterns and reasons outside or inside a repository. Add `--json` for a JSON array. |
 | `--warn-only` | Print warnings but exit 0 |
 | `--json` | Print the result as JSON |
 | `-h`, `--help` | Show the help text |

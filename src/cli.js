@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
+import { patterns } from './patterns.js';
 import { stagedFiles } from './git.js';
 import { findMatches } from './match.js';
 
@@ -8,6 +9,7 @@ const HELP = `Usage: gitignore-audit [options]
 Checks staged files against a list of names that usually hold secrets.
 
 Options:
+  --list-rules   show patterns and reasons without inspecting git
   --warn-only    print warnings but exit 0
   --json         print the result as JSON
   -h, --help     show this text
@@ -17,6 +19,7 @@ Exit codes: 0 no match, 1 match found, 2 could not run
 `;
 
 const options = {
+  'list-rules': { type: 'boolean' },
   'warn-only': { type: 'boolean' },
   json: { type: 'boolean' },
   help: { type: 'boolean', short: 'h' },
@@ -43,6 +46,14 @@ export function run(args, { cwd, stdout = process.stdout, stderr = process.stder
     if (values.version) {
       const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
       stdout.write(`${pkg.version}\n`);
+      return 0;
+    }
+
+    if (values['list-rules']) {
+      const list = values.json
+        ? JSON.stringify(patterns, null, 2)
+        : patterns.map(({ pattern, reason }) => `${pattern}: ${reason}`).join('\n');
+      stdout.write(`${list}\n`);
       return 0;
     }
 

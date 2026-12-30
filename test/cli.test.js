@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { patterns } from '../src/patterns.js';
 import { printable } from '../src/cli.js';
 
 const bin = fileURLToPath(new URL('../bin/gitignore-audit.js', import.meta.url));
@@ -151,4 +152,14 @@ test('--help and --version work outside a repository', (t) => {
   const dir = tempDir(t);
   assert.match(cli(dir, '--help').stdout, /--warn-only/);
   assert.match(cli(dir, '--version').stdout, /^\d+\.\d+\.\d+\n$/);
+});
+
+test('--list-rules works outside a repository in text and JSON', (t) => {
+  const dir = tempDir(t);
+  const text = cli(dir, '--list-rules');
+  assert.equal(text.status, 0);
+  assert.deepEqual(text.stdout.trim().split('\n'), patterns.map(({ pattern, reason }) => `${pattern}: ${reason}`));
+  const json = cli(dir, '--list-rules', '--json');
+  assert.equal(json.status, 0);
+  assert.deepEqual(JSON.parse(json.stdout), patterns);
 });
