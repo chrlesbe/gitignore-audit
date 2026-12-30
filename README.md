@@ -115,6 +115,9 @@ On macOS and Linux, make it executable with `chmod +x .git/hooks/pre-commit`. A 
 | `*.pem` | PEM key or certificate |
 | `*.key` | private key |
 | `id_rsa` | SSH private key |
+| `id_ed25519` | SSH private key |
+| `id_ecdsa` | SSH private key |
+| `id_dsa` | SSH private key |
 | `credentials.json` | API credentials |
 | `*.p12` | PKCS#12 key store |
 | `service-account*.json` | cloud service account key |
@@ -125,7 +128,7 @@ Patterns are compared with the file name in any folder, ignoring case.
 
 - It looks at file names only. A password inside `config.js` will not be noticed. Use a content scanner such as gitleaks for that.
 - It checks staged files only, not past commits or files already tracked and unchanged.
-- The list is short and fixed. `.env.local` and `id_ed25519` are not on it yet, and you cannot add your own patterns.
+- The list is short and fixed. `.env.local` is not on it yet, and you cannot add your own patterns.
 - Some matches will be harmless, such as a public certificate in a `.pem` file. There is no way to allow a single file yet.
 - Despite the name, it does not read or check your `.gitignore`.
 
