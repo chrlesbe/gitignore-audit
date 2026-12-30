@@ -122,6 +122,9 @@ On macOS and Linux, make it executable with `chmod +x .git/hooks/pre-commit`. A 
 | `credentials.json` | API credentials |
 | `*.p12` | PKCS#12 key store |
 | `service-account*.json` | cloud service account key |
+| `.netrc` | network login credentials |
+| `.pgpass` | PostgreSQL passwords |
+| `.pypirc` | Python package upload credentials |
 
 Patterns are compared with the file name in any folder, ignoring case.
 

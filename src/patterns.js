@@ -11,4 +11,7 @@ export const patterns = [
   { pattern: 'credentials.json', reason: 'API credentials' },
   { pattern: '*.p12', reason: 'PKCS#12 key store' },
   { pattern: 'service-account*.json', reason: 'cloud service account key' },
+  { pattern: '.netrc', reason: 'network login credentials' },
+  { pattern: '.pgpass', reason: 'PostgreSQL passwords' },
+  { pattern: '.pypirc', reason: 'Python package upload credentials' },
 ];

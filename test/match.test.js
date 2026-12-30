@@ -16,6 +16,9 @@ const hits = [
   ['ios/dist.p12', '*.p12'],
   ['service-account.json', 'service-account*.json'],
   ['gcp/service-account-prod.json', 'service-account*.json'],
+  ['home/.netrc', '.netrc'],
+  ['home/.pgpass', '.pgpass'],
+  ['home/.pypirc', '.pypirc'],
   ['packages/api/.env', '.env'],
   ['CERTS/SERVER.PEM', '*.pem'],
 ];
@@ -37,6 +40,10 @@ const misses = [
   'server.pem.txt',
   'service-account/index.json',
   'service-account.yaml',
+  '.npmrc',
+  '.netrc.example',
+  '.pgpass.sample',
+  '.pypirc.template',
 ];
 for (const path of misses) {
   test(`${path} is left alone`, () => assert.equal(ruleFor(path), undefined));
