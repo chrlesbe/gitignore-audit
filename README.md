@@ -5,6 +5,7 @@
 **Catch secret files before they reach your git history.**
 
 [![npm](https://img.shields.io/npm/v/gitignore-audit)](https://www.npmjs.com/package/gitignore-audit)
+[![Test](https://github.com/chrlesbe/gitignore-audit/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/chrlesbe/gitignore-audit/actions/workflows/test.yml)
 ![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=nodedotjs&logoColor=white)
 ![No dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -15,7 +16,7 @@
 
 ---
 
-A `.env` or a private key is easy to stage by accident and painful to remove once committed. `gitignore-audit` checks the names of your staged files and warns you while it is still easy to fix.
+A `.env` or a private key is easy to stage by accident and painful to remove once committed. `gitignore-audit` checks the names of your staged files and warns you while it is still easy to fix. Despite the name, it does not read or check your `.gitignore`.
 
 ```console
 $ npx gitignore-audit
@@ -117,6 +118,23 @@ npx --no-install gitignore-audit
 
 On macOS and Linux, make it executable with `chmod +x .git/hooks/pre-commit`. A match now stops the commit. To commit anyway, use `git commit --no-verify`, which skips all pre-commit hooks.
 
+#### Share the hook with your team
+
+Git does not commit `.git/hooks`, so that hook only runs on your machine. To share it, save the same script as `.githooks/pre-commit`, then make it executable and stage it:
+
+```sh
+chmod +x .githooks/pre-commit
+git add --chmod=+x .githooks/pre-commit
+```
+
+After you commit it, each person runs this once in their clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+Git then ignores the hooks in `.git/hooks`. If the project already uses [Husky](https://typicode.github.io/husky/), add `npx --no-install gitignore-audit` to `.husky/pre-commit` instead.
+
 ## What it matches
 
 | Pattern | Usually is |
@@ -124,10 +142,7 @@ On macOS and Linux, make it executable with `chmod +x .git/hooks/pre-commit`. A 
 | `.env`, `.env.local`, `.env.development`, `.env.production`, `.env.staging` | environment file |
 | `*.pem` | PEM key or certificate |
 | `*.key` | private key |
-| `id_rsa` | SSH private key |
-| `id_ed25519` | SSH private key |
-| `id_ecdsa` | SSH private key |
-| `id_dsa` | SSH private key |
+| `id_rsa`, `id_ed25519`, `id_ecdsa`, `id_dsa` | SSH private key |
 | `credentials.json` | API credentials |
 | `*.p12` | PKCS#12 key store |
 | `service-account*.json` | cloud service account key |
@@ -143,7 +158,6 @@ Patterns are compared with the file name in any folder, ignoring case. Environme
 - It checks staged files only, not past commits or files already tracked and unchanged.
 - The list is short and fixed. Other environment file suffixes are not on it yet, and you cannot add your own patterns.
 - Some matches will be harmless, such as a public certificate in a `.pem` file. Use `--ignore` to allow that exact path.
-- Despite the name, it does not read or check your `.gitignore`.
 
 ## Contributing
 
