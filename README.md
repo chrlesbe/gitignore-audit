@@ -139,7 +139,7 @@ Git then ignores the hooks in `.git/hooks`. If the project already uses [Husky](
 
 | Pattern | Usually is |
 | --- | --- |
-| `.env`, `.env.local`, `.env.development`, `.env.production`, `.env.staging` | environment file |
+| `.env`, `.env.local`, `.env.*.local`, `.env.development`, `.env.production`, `.env.staging` | environment file |
 | `*.pem` | PEM key or certificate |
 | `*.key` | private key |
 | `id_rsa`, `id_ed25519`, `id_ecdsa`, `id_dsa` | SSH private key |
@@ -150,7 +150,7 @@ Git then ignores the hooks in `.git/hooks`. If the project already uses [Husky](
 | `.pgpass` | PostgreSQL passwords |
 | `.pypirc` | Python package upload credentials |
 
-Patterns are compared with the file name in any folder, ignoring case. Environment file rules match these exact names, so templates such as `.env.example`, `.env.sample` and `.env.template` are left alone.
+Patterns are compared with the file name in any folder, ignoring case. The `.env.*.local` pattern catches machine-specific files such as `.env.production.local` and `.env.development.local`. Shared test defaults (`.env.test`) and templates such as `.env.example`, `.env.sample` and `.env.template` are left alone.
 
 ## Limits
 
