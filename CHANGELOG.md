@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- Warn about staged `.env.*.local` files, such as `.env.production.local`, while leaving `.env.test` alone.
+
 ## 0.2.0 - 2026-12-30
 
 - Recognize the default Ed25519, ECDSA and DSA private key names.

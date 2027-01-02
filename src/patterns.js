@@ -3,6 +3,7 @@
 export const patterns = [
   { pattern: '.env', reason: 'environment file' },
   { pattern: '.env.local', reason: 'environment file' },
+  { pattern: '.env.*.local', reason: 'environment file' },
   { pattern: '.env.development', reason: 'environment file' },
   { pattern: '.env.production', reason: 'environment file' },
   { pattern: '.env.staging', reason: 'environment file' },

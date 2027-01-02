@@ -7,6 +7,9 @@ const ruleFor = (path) => findMatches([path])[0]?.rule;
 const hits = [
   ['.env', '.env'],
   ['.env.local', '.env.local'],
+  ['.env.production.local', '.env.*.local'],
+  ['apps/web/.env.development.local', '.env.*.local'],
+  ['config/.ENV.TEST.LOCAL', '.env.*.local'],
   ['packages/api/.env.development', '.env.development'],
   ['config/.ENV.PRODUCTION', '.env.production'],
   ['.env.staging', '.env.staging'],
@@ -33,6 +36,9 @@ for (const [path, rule] of hits) {
 const misses = [
   'xenv',
   '.env.example',
+  '.env.test',
+  'apps/web/.env.production.local.example',
+  '.env.production.local/readme.md',
   'packages/api/.env.sample',
   '.ENV.TEMPLATE',
   'notes.env.local',
